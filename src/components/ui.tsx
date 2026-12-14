@@ -137,13 +137,14 @@ export function SectionLabel({ num, title }: { num: string; title: string; sheet
   const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
   return (
     <div ref={ref} className="section-label mono">
+      <span className="sl-num">{num}</span>
       <motion.span
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: inView ? 1 : 0, y: inView ? 0 : 8 }}
-        transition={{ duration: 0.8, ease: easeOut }}
-      >
-        <span className="sl-num">{num}</span> {title}
-      </motion.span>
+        className="sl-line"
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: inView ? 1 : 0 }}
+        transition={{ duration: 1.2, ease: easeInOut }}
+      />
+      <span>{title}</span>
     </div>
   );
 }

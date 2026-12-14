@@ -44,7 +44,7 @@ function Row({ items, speed, outline, active }: { items: string[]; speed: number
             {doubled.map((t, i) => (
               <span className="marquee-item" key={`${half}-${i}`}>
                 {t}
-                <span className="marquee-star" aria-hidden="true">·</span>
+                <span className="marquee-star" aria-hidden="true">✳</span>
               </span>
             ))}
           </div>

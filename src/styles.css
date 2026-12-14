@@ -118,6 +118,14 @@ a:hover .roll::after, button:hover .roll::after { transform: translateY(-100%); 
 
 .arrow { width: 1em; height: 1em; display: inline-block; vertical-align: -0.12em; transition: transform 0.5s var(--ease); }
 
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #3fb37f;
+  animation: pulse 2.4s ease-out infinite;
+}
 .live-dot {
   display: inline-block;
   width: 7px;
@@ -282,7 +290,7 @@ main, .footer { position: relative; z-index: 1; }
   left: 0;
   right: 0;
   bottom: 0;
-  height: 2px;
+  height: 1px;
   background: var(--accent);
   transform-origin: left;
 }
@@ -328,9 +336,10 @@ main, .footer { position: relative; z-index: 1; }
   background-image:
     linear-gradient(var(--line) 1px, transparent 1px),
     linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 80%);
+  background-size: 72px 72px;
+  opacity: 0.6;
+  mask-image: radial-gradient(ellipse at 50% 35%, #000 10%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 10%, transparent 70%);
 }
 .hero-spot {
   position: absolute;
@@ -535,7 +544,7 @@ main, .footer { position: relative; z-index: 1; }
    MARQUEE
    ========================================================= */
 .marquee {
-  padding: clamp(18px, 2.6vw, 30px) 0;
+  padding: clamp(24px, 3.6vw, 44px) 0;
   border-block: 1px solid var(--line);
   background: var(--paper);
   overflow: hidden;
@@ -546,17 +555,17 @@ main, .footer { position: relative; z-index: 1; }
 .marquee-track { display: flex; width: max-content; }
 .marquee-half { display: flex; }
 .marquee-item {
-  font-size: clamp(22px, 2.6vw, 38px);
-  font-weight: 500;
-  color: var(--muted);
-  letter-spacing: -0.02em;
+  font-size: clamp(30px, 4.2vw, 62px);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.04em;
   line-height: 1.05;
   display: inline-flex;
   align-items: center;
-  gap: 0.9em;
-  padding-right: 0.9em;
+  gap: 0.5em;
+  padding-right: 0.5em;
 }
-.marquee-star { color: var(--line-strong); display: inline-block; }
+.marquee-star { color: var(--accent); font-size: 0.42em; display: inline-block; }
 .marquee-row.is-outline .marquee-item { color: transparent; -webkit-text-stroke: 1px var(--ink); }
 .marquee-row.is-outline .marquee-star { -webkit-text-stroke: 0; }
 
@@ -574,8 +583,8 @@ main, .footer { position: relative; z-index: 1; }
   color: var(--muted);
   margin-bottom: clamp(36px, 5vw, 64px);
 }
-.sl-num { color: var(--accent); margin-right: 6px; }
-.sl-line { width: 64px; height: 1px; background: currentColor; transform-origin: left; }
+.sl-num { color: var(--accent); }
+.sl-line { width: 40px; height: 1px; background: currentColor; transform-origin: left; }
 .sl-sheet { margin-left: auto; }
 
 .section-title {
@@ -1278,5 +1287,13 @@ main, .footer { position: relative; z-index: 1; }
   .wa-float .wa-label { display: none; }
 }
 
-/* ---------- Suavização: destaques do manifesto em itálico neutro ---------- */
-.m-word.accent { color: inherit; }
+/* Textura de papel: estática e bem leve (não anima, não pesa) */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme='dark'] .grain { opacity: 0.05; }
