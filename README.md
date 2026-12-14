@@ -2,6 +2,12 @@
 
 Site pessoal feito com React, Vite, Framer Motion e Lenis (rolagem suave).
 
+No ar: https://mateus-moller.vercel.app
+
+## Publicar
+
+Cada envio (`git push`) para a branch `main` publica o site automaticamente na Vercel.
+
 ## Rodar no computador
 
 ```powershell
