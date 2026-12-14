@@ -1,6 +1,7 @@
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { useRef } from 'react';
-import { education, experience, profile, skills } from '../data';
+import { profile } from '../data';
+import { useLang } from '../lib/i18n';
 import { Arrow, Magnetic, SectionLabel, SplitReveal, easeOut } from './ui';
 
 type Item = { period: string; role: string; org: string; place: string; text?: string };
@@ -16,7 +17,7 @@ function Timeline({ items }: { items: Item[] }) {
       <motion.span className="tl-fill" style={{ scaleY }} aria-hidden="true" />
       {items.map((it, i) => (
         <motion.li
-          key={it.role + it.period}
+          key={i}
           className="tl-item"
           initial="hide"
           whileInView="show"
@@ -48,38 +49,40 @@ function Timeline({ items }: { items: Item[] }) {
 }
 
 export function Experience() {
+  const { t } = useLang();
+  const x = t.experience;
   return (
     <section className="section experience" id="trajetoria">
       <div className="wrap">
-        <SectionLabel num="04" title="Trajetória" sheet="Folha 04/05" />
+        <SectionLabel num="04" title={x.label} />
         <div className="exp-head">
           <h2 className="section-title">
-            <SplitReveal text="Experiência &" stagger={0.022} />
+            <SplitReveal text={x.title[0]} stagger={0.022} />
             <br />
             <em className="serif accent">
-              <SplitReveal text="formação" delay={0.15} stagger={0.025} />
+              <SplitReveal text={x.title[1]} delay={0.15} stagger={0.025} />
             </em>
           </h2>
           <Magnetic strength={0.3}>
             <a href={profile.cv} target="_blank" rel="noopener" className="pill-btn">
               <span className="pill-fill" />
               <span className="pill-text">
-                Baixar currículo <Arrow dir="down" />
+                {x.cv} <Arrow dir="down" />
               </span>
             </a>
           </Magnetic>
         </div>
 
-        <h3 className="exp-sub mono">Experiência profissional</h3>
-        <Timeline items={experience} />
+        <h3 className="exp-sub mono">{x.workTitle}</h3>
+        <Timeline items={x.jobs} />
 
         <div className="exp-bottom">
           <div>
-            <h3 className="exp-sub mono">Formação</h3>
-            <Timeline items={education} />
+            <h3 className="exp-sub mono">{x.eduTitle}</h3>
+            <Timeline items={x.education} />
           </div>
           <div>
-            <h3 className="exp-sub mono">Competências</h3>
+            <h3 className="exp-sub mono">{x.skillsTitle}</h3>
             <motion.ul
               className="chips"
               initial="hide"
@@ -87,9 +90,9 @@ export function Experience() {
               viewport={{ once: true, margin: '-10%' }}
               variants={{ hide: {}, show: { transition: { staggerChildren: 0.05 } } }}
             >
-              {skills.map((s) => (
+              {x.skills.map((s, i) => (
                 <motion.li
-                  key={s}
+                  key={i}
                   variants={{
                     hide: { opacity: 0, scale: 0.8, y: 10 },
                     show: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.5, ease: easeOut } },

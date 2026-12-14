@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
 import { profile } from '../data';
+import { useLang } from '../lib/i18n';
 import { useLocalTime } from '../lib/hooks';
 import { scrollToTarget } from '../lib/scroll';
 import { WhatsAppIcon } from './WhatsApp';
@@ -9,6 +10,8 @@ import { Arrow, Magnetic, Roll, SectionLabel, SplitReveal } from './ui';
 export function Contact() {
   const [copied, setCopied] = useState(false);
   const time = useLocalTime();
+  const { t } = useLang();
+  const c = t.contact;
 
   const copy = async () => {
     try {
@@ -23,14 +26,14 @@ export function Contact() {
   return (
     <section className="contact" id="contato">
       <div className="wrap">
-        <SectionLabel num="05" title="Contato" sheet="Folha 05/05" />
+        <SectionLabel num="05" title={c.label} />
 
         <h2 className="contact-title">
-          <SplitReveal text="Vamos construir" stagger={0.02} />
+          <SplitReveal text={c.title[0]} stagger={0.02} />
           <br />
-          <SplitReveal text="algo" delay={0.25} stagger={0.03} />{' '}
+          <SplitReveal text={c.title[1]} delay={0.25} stagger={0.03} />{' '}
           <em className="serif accent">
-            <SplitReveal text="juntos?" delay={0.35} stagger={0.03} />
+            <SplitReveal text={c.title[2]} delay={0.35} stagger={0.03} />
           </em>
         </h2>
 
@@ -39,9 +42,9 @@ export function Contact() {
             <a href={`mailto:${profile.email}`} className="contact-circle">
               <span className="cc-fill" />
               <span className="cc-text">
-                Enviar
+                {c.send[0]}
                 <br />
-                e-mail <Arrow />
+                {c.send[1]} <Arrow />
               </span>
             </a>
           </Magnetic>
@@ -58,18 +61,18 @@ export function Contact() {
                     exit={{ y: -12, opacity: 0 }}
                     transition={{ duration: 0.25 }}
                   >
-                    {copied ? '✓ Copiado' : 'Copiar'}
+                    {copied ? c.copied : c.copy}
                   </motion.span>
                 </AnimatePresence>
               </span>
             </button>
 
-            <a className="contact-wa" href={profile.whatsapp} target="_blank" rel="noopener">
+            <a className="contact-wa" href={t.whatsapp} target="_blank" rel="noopener">
               <span className="contact-wa-icon">
                 <WhatsAppIcon size={24} />
               </span>
               <span className="contact-wa-text">
-                <small className="mono">Mensagem direta no WhatsApp</small>
+                <small className="mono">{c.whatsapp}</small>
                 {profile.phone}
               </span>
               <Arrow />
@@ -80,7 +83,7 @@ export function Contact() {
                 <Roll>GitHub</Roll> <Arrow />
               </a>
               <a href={profile.cv} target="_blank" rel="noopener">
-                <Roll>Currículo</Roll> <Arrow />
+                <Roll>{c.cv}</Roll> <Arrow />
               </a>
               <a
                 href="#inicio"
@@ -89,12 +92,12 @@ export function Contact() {
                   scrollToTarget(0);
                 }}
               >
-                <Roll>Voltar ao topo</Roll> <Arrow dir="up" />
+                <Roll>{c.top}</Roll> <Arrow dir="up" />
               </a>
             </div>
 
             <p className="contact-local mono">
-              <span className="live-dot" /> {profile.location} · {time} (GMT-3)
+              <span className="live-dot" /> {t.location} · {time} (GMT-3)
             </p>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { useState } from 'react';
 import { profile } from '../data';
+import { useLang } from '../lib/i18n';
 import { easeOut } from './ui';
 
 export function WhatsAppIcon({ size = 22 }: { size?: number }) {
@@ -15,6 +16,7 @@ export function WhatsAppIcon({ size = 22 }: { size?: number }) {
 export function WhatsAppFloat({ show }: { show: boolean }) {
   const { scrollY } = useScroll();
   const [zone, setZone] = useState(false);
+  const { t } = useLang();
   useMotionValueEvent(scrollY, 'change', (v) => {
     const contact = document.getElementById('contato');
     const beforeContact = !contact || v + window.innerHeight * 0.6 < contact.offsetTop;
@@ -26,10 +28,10 @@ export function WhatsAppFloat({ show }: { show: boolean }) {
       {show && zone && (
         <motion.a
           className="wa-float"
-          href={profile.whatsapp}
+          href={t.whatsapp}
           target="_blank"
           rel="noopener"
-          aria-label={`Conversar no WhatsApp: ${profile.phone}`}
+          aria-label={`${t.contact.whatsappChat}: ${profile.phone}`}
           initial={{ scale: 0, rotate: -45, opacity: 0 }}
           animate={{ scale: 1, rotate: 0, opacity: 1 }}
           exit={{ scale: 0, opacity: 0 }}

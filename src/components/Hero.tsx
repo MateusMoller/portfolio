@@ -6,12 +6,14 @@ import {
   useTransform,
 } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
-import { flowSteps, rotatingWords } from '../data';
+import { useLang } from '../lib/i18n';
 import { scrollToTarget } from '../lib/scroll';
 import { Avatar } from './Avatar';
 import { Arrow, Magnetic, SplitReveal, easeInOut, easeOut } from './ui';
 
 function Rotator({ play }: { play: boolean }) {
+  const { t } = useLang();
+  const rotatingWords = t.hero.rotatingWords;
   const [i, setI] = useState(0);
   useEffect(() => {
     if (!play) return;
@@ -38,6 +40,7 @@ function Rotator({ play }: { play: boolean }) {
 }
 
 function ProcessFlow({ play, loop }: { play: boolean; loop: boolean }) {
+  const { t } = useLang();
   return (
     <div className={`flow ${play && loop ? 'is-playing' : ''}`} aria-hidden="true">
       <motion.span
@@ -47,9 +50,9 @@ function ProcessFlow({ play, loop }: { play: boolean; loop: boolean }) {
         transition={{ duration: 1.6, ease: easeInOut, delay: 0.9 }}
       />
       <span className="flow-token" />
-      {flowSteps.map((s, i) => (
+      {t.hero.flowSteps.map((s, i) => (
         <motion.div
-          key={s}
+          key={i}
           className="flow-node"
           style={{ ['--i' as string]: i }}
           initial={{ opacity: 0, y: 14 }}
@@ -73,6 +76,7 @@ export function Hero({ ready }: { ready: boolean }) {
   const fade = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
 
   const inView = useInView(ref);
+  const { t } = useLang();
 
 
   return (
@@ -87,9 +91,9 @@ export function Hero({ ready }: { ready: boolean }) {
           transition={{ duration: 0.8, delay: 0.6 }}
         >
           <span className="status">
-            <span className="live-dot" /> Disponível para novos desafios
+            <span className="live-dot" /> {t.hero.available}
           </span>
-          <span>Processos · Automação · Software</span>
+          <span>{t.hero.meta}</span>
         </motion.div>
 
         <motion.h1 className="hero-title" style={{ y: yTitle }} aria-label="Mateus Möller">
@@ -113,9 +117,9 @@ export function Hero({ ready }: { ready: boolean }) {
               animate={{ opacity: ready ? 1 : 0, x: ready ? 0 : -20 }}
               transition={{ duration: 1, ease: easeOut, delay: 0.9 }}
             >
-              <em className="serif">do processo</em>
+              <em className="serif">{t.hero.tagFrom}</em>
               <span className="mono">→</span>
-              <em className="serif">ao código</em>
+              <em className="serif">{t.hero.tagTo}</em>
             </motion.span>
             <SplitReveal text="Möller" play={ready} delay={0.3} />
           </span>
@@ -128,8 +132,7 @@ export function Hero({ ready }: { ready: boolean }) {
             animate={{ opacity: ready ? 1 : 0, y: ready ? 0 : 20 }}
             transition={{ duration: 1, ease: easeOut, delay: 0.8 }}
           >
-            Transformo <Rotator play={ready} /> em processos claros, medidos e automatizados, com
-            método de engenharia e software sob medida.
+            {t.hero.ledeBefore} <Rotator play={ready} /> {t.hero.ledeAfter}
           </motion.p>
 
           <motion.div
@@ -148,7 +151,7 @@ export function Hero({ ready }: { ready: boolean }) {
               >
                 <span className="circle-fill" />
                 <span className="circle-text">
-                  Ver projetos <Arrow dir="down" />
+                  {t.hero.cta} <Arrow dir="down" />
                 </span>
               </a>
             </Magnetic>

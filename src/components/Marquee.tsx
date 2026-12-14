@@ -10,6 +10,7 @@ import {
 } from 'framer-motion';
 import { useRef } from 'react';
 import { tools } from '../data';
+import { useLang } from '../lib/i18n';
 
 const wrap = (min: number, max: number, v: number) => {
   const range = max - min;
@@ -57,8 +58,9 @@ function Row({ items, speed, outline, active }: { items: string[]; speed: number
 export function Marquee() {
   const ref = useRef<HTMLElement>(null);
   const active = useInView(ref, { margin: '120px 0px' });
+  const { t } = useLang();
   return (
-    <section ref={ref} className="marquee" aria-label="Ferramentas que eu uso">
+    <section ref={ref} className="marquee" aria-label={t.marqueeLabel}>
       <Row items={tools} speed={-1.6} active={active} />
     </section>
   );

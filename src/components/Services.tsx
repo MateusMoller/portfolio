@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { services } from '../data';
+import { useLang } from '../lib/i18n';
 import { Arrow, SectionLabel, SplitReveal, easeOut } from './ui';
 
 const icons = [
@@ -14,21 +14,22 @@ const icons = [
 ];
 
 export function Services() {
+  const { t } = useLang();
   return (
     <section className="section services" id="servicos">
       <div className="wrap">
-        <SectionLabel num="02" title="Competências" sheet="Folha 02/05" />
+        <SectionLabel num="02" title={t.services.label} />
         <h2 className="section-title">
-          <SplitReveal text="O que eu" stagger={0.025} />{' '}
+          <SplitReveal text={t.services.title[0]} stagger={0.025} />{' '}
           <em className="serif accent">
-            <SplitReveal text="faço" delay={0.2} stagger={0.025} />
+            <SplitReveal text={t.services.title[1]} delay={0.2} stagger={0.025} />
           </em>
         </h2>
 
         <ul className="svc-list">
-          {services.map((s, i) => (
+          {t.services.items.map((s, i) => (
             <motion.li
-              key={s.title}
+              key={i}
               className="svc"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -40,8 +41,8 @@ export function Services() {
               <h3 className="svc-title">{s.title}</h3>
               <p className="svc-text">{s.text}</p>
               <div className="svc-tags">
-                {s.tags.map((t) => (
-                  <span key={t} className="mono">{t}</span>
+                {s.tags.map((tag) => (
+                  <span key={tag} className="mono">{tag}</span>
                 ))}
               </div>
               <span className="svc-icon" aria-hidden="true">{icons[i]}</span>

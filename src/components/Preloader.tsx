@@ -1,11 +1,12 @@
 import { animate, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import { useLang } from '../lib/i18n';
 import { easeInOut } from './ui';
-
-const steps = ['mapeando processos', 'padronizando fluxos', 'automatizando rotinas', 'medindo resultados'];
 
 export function Preloader({ onDone }: { onDone: () => void }) {
   const [count, setCount] = useState(0);
+  const { t } = useLang();
+  const steps = t.preloader.steps;
 
   useEffect(() => {
     const controls = animate(0, 100, {
@@ -27,8 +28,8 @@ export function Preloader({ onDone }: { onDone: () => void }) {
       transition={{ duration: 0.8, ease: easeInOut }}
     >
       <div className="pre-top mono">
-        <span>MÖ — Portfólio</span>
-        <span>Taquara, RS</span>
+        <span>{t.preloader.top}</span>
+        <span>{t.location}</span>
       </div>
 
       <ul className="pre-steps mono">

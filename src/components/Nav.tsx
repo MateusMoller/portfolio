@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
 import { useEffect, useState, type MouseEvent, useRef } from 'react';
-import { navLinks, profile } from '../data';
+import { profile } from '../data';
+import { useLang } from '../lib/i18n';
 import { useLocalTime, type Theme } from '../lib/hooks';
 import { lockScroll, scrollToTarget } from '../lib/scroll';
 import { Avatar } from './Avatar';
@@ -13,6 +14,7 @@ export function Nav({ theme, onToggleTheme, ready }: { theme: Theme; onToggleThe
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const time = useLocalTime();
+  const { t, lang, toggleLang } = useLang();
 
   // Só muda de estado quando a direção da rolagem muda de verdade (evita re-renderizar a cada quadro)
   const anchor = useRef(0);
@@ -45,7 +47,7 @@ export function Nav({ theme, onToggleTheme, ready }: { theme: Theme; onToggleThe
         animate={{ y: ready && (!hidden || open) ? 0 : -100 }}
         transition={{ duration: 0.7, ease: easeOut }}
       >
-        <a href="#inicio" className="nav-logo" onClick={go('inicio')} aria-label="Início">
+        <a href="#inicio" className="nav-logo" onClick={go('inicio')} aria-label={t.nav.home}>
           <span className="logo-mark">
             <Avatar crop="head" background={false} />
           </span>
@@ -54,15 +56,21 @@ export function Nav({ theme, onToggleTheme, ready }: { theme: Theme; onToggleThe
           </span>
         </a>
 
-        <nav className="nav-links" aria-label="Principal">
-          {navLinks.map((l) => (
+        <nav className="nav-links" aria-label={t.nav.main}>
+          {t.navLinks.map((l) => (
             <a key={l.id} href={`#${l.id}`} onClick={go(l.id)}>
               <Roll>{l.label}</Roll>
             </a>
           ))}
         </nav>
 
-        <button className="theme-btn" onClick={onToggleTheme} aria-label="Alternar tema" data-cursor="">
+        <button className="lang-btn mono" onClick={toggleLang} aria-label={t.nav.lang} title={t.nav.lang}>
+          <span className={lang === 'pt' ? 'is-on' : ''}>PT</span>
+          <span className="lang-sep">/</span>
+          <span className={lang === 'en' ? 'is-on' : ''}>EN</span>
+        </button>
+
+        <button className="theme-btn" onClick={onToggleTheme} aria-label={t.nav.theme}>
           <motion.span
             className="theme-knob"
             animate={{ x: theme === 'dark' ? 18 : 0 }}
@@ -72,7 +80,7 @@ export function Nav({ theme, onToggleTheme, ready }: { theme: Theme; onToggleThe
 
         <Magnetic className="nav-cta-wrap" strength={0.25}>
           <a href="#contato" className="nav-cta" onClick={go('contato')}>
-            <Roll>Contato</Roll>
+            <Roll>{t.nav.contact}</Roll>
           </a>
         </Magnetic>
 
@@ -80,7 +88,7 @@ export function Nav({ theme, onToggleTheme, ready }: { theme: Theme; onToggleThe
           className={`menu-btn ${open ? 'is-open' : ''}`}
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          aria-label="Menu"
+          aria-label={t.nav.menu}
         >
           <span />
           <span />
@@ -99,7 +107,7 @@ export function Nav({ theme, onToggleTheme, ready }: { theme: Theme; onToggleThe
             transition={{ duration: 0.8, ease: easeInOut }}
           >
             <nav>
-              {[...navLinks, { id: 'contato', label: 'Contato' }].map((l, i) => (
+              {[...t.navLinks, { id: 'contato', label: t.nav.contact }].map((l, i) => (
                 <motion.a
                   key={l.id}
                   href={`#${l.id}`}
@@ -115,7 +123,7 @@ export function Nav({ theme, onToggleTheme, ready }: { theme: Theme; onToggleThe
             </nav>
             <div className="menu-foot mono">
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
-              <span>{profile.location} · {time}</span>
+              <span>{t.location} · {time}</span>
             </div>
           </motion.div>
         )}

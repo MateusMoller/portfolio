@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { useRef } from 'react';
-import { facts, manifesto, profile } from '../data';
+import { profile } from '../data';
+import { useLang } from '../lib/i18n';
 import { SectionLabel, easeOut } from './ui';
 
 function Word({
@@ -26,7 +27,8 @@ function Word({
 function Manifesto() {
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.4'] });
-  const words = manifesto.split(' ');
+  const { t } = useLang();
+  const words = t.about.manifesto.split(' ');
 
   return (
     <p ref={ref} className="manifesto">
@@ -50,11 +52,12 @@ export function About() {
   const imgScale = useTransform(scrollYProgress, [0, 0.45], [1.18, 1.04]);
   const backRotate = useTransform(scrollYProgress, [0, 1], [-7, 4]);
   const backX = useTransform(scrollYProgress, [0, 1], [-10, 18]);
+  const { t } = useLang();
 
   return (
     <section className="section about" id="sobre">
       <div className="wrap">
-        <SectionLabel num="01" title="Sobre" sheet="Folha 01/05" />
+        <SectionLabel num="01" title={t.about.label} />
         <Manifesto />
 
         <div className="about-grid">
@@ -79,7 +82,7 @@ export function About() {
               />
               <figcaption className="photo-chip">
                 <span className="live-dot" />
-                Mateus · {profile.location}
+                Mateus · {t.location}
               </figcaption>
             </motion.figure>
           </div>
@@ -92,9 +95,7 @@ export function About() {
               viewport={{ once: true, margin: '-10%' }}
               transition={{ duration: 0.9, ease: easeOut }}
             >
-              Meu trabalho une duas frentes: engenharia de processos, para enxergar e organizar a
-              operação, e desenvolvimento de software, para automatizar o que é repetitivo e integrar
-              as áreas.
+              {t.about.lead}
             </motion.p>
             <motion.p
               className="about-sub"
@@ -103,14 +104,13 @@ export function About() {
               viewport={{ once: true, margin: '-10%' }}
               transition={{ duration: 0.9, ease: easeOut, delay: 0.1 }}
             >
-              Atuo do diagnóstico à entrega, na indústria e em escritórios: entendo o problema, desenho
-              a solução e acompanho até ela funcionar no dia a dia de quem usa.
+              {t.about.sub}
             </motion.p>
 
             <dl className="facts">
-              {facts.map((f, i) => (
+              {t.about.facts.map((f, i) => (
                 <motion.div
-                  key={f.k}
+                  key={i}
                   className="fact"
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
