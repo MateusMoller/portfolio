@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useEffect, useState, type MouseEvent, useRef } from 'react';
 import { navLinks, profile } from '../data';
 import { useLocalTime, type Theme } from '../lib/hooks';
 import { lockScroll, scrollToTarget } from '../lib/scroll';
@@ -14,10 +14,17 @@ export function Nav({ theme, onToggleTheme, ready }: { theme: Theme; onToggleThe
   const [open, setOpen] = useState(false);
   const time = useLocalTime();
 
+  // Só muda de estado quando a direção da rolagem muda de verdade (evita re-renderizar a cada quadro)
+  const anchor = useRef(0);
   useMotionValueEvent(scrollY, 'change', (v) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setHidden(v > prev && v > 240);
-    setScrolled(v > 30);
+    const delta = v - anchor.current;
+    if (Math.abs(delta) > 12) {
+      const next = delta > 0 && v > 240;
+      setHidden((h) => (h === next ? h : next));
+      anchor.current = v;
+    }
+    const sc = v > 30;
+    setScrolled((p) => (p === sc ? p : sc));
   });
 
   useEffect(() => {

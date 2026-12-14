@@ -194,9 +194,9 @@ function Galva({ on }: { on: boolean }) {
           <div className="mk-tank" key={name}>
             <motion.span
               className="liq"
-              style={{ background: `linear-gradient(${a}, ${b})` }}
-              initial={{ height: '0%' }}
-              animate={{ height: on ? [`${h}%`, `${h - 14}%`, `${h}%`] : '0%' }}
+              style={{ height: `${h}%`, background: `linear-gradient(${a}, ${b})` }}
+              initial={{ scaleY: 0 }}
+              animate={{ scaleY: on ? [1, (h - 14) / h, 1] : 0 }}
               transition={on ? { duration: 5, repeat: Infinity, ease: 'easeInOut', delay: i * 0.4 } : { duration: 0.4 }}
             >
               <i /><i /><i />

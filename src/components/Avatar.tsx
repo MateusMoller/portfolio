@@ -1,5 +1,5 @@
 import { motion, useMotionValue, useSpring } from 'framer-motion';
-import { useEffect, useId, useRef } from 'react';
+import { memo, useEffect, useId, useRef } from 'react';
 
 /*
   Avatar ilustrado do Mateus: cabelo castanho cacheado, sorriso aberto,
@@ -74,7 +74,7 @@ const curlShine = [
   'M102 47 q5 -3 9 -1',
 ];
 
-export function Avatar({
+export const Avatar = memo(function Avatar({
   crop = 'full',
   background = true,
   track = false,
@@ -244,4 +244,4 @@ export function Avatar({
       </g>
     </svg>
   );
-}
+});

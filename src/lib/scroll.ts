@@ -4,8 +4,12 @@ let lenis: Lenis | null = null;
 
 export function initSmoothScroll() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
+  // Em máquinas modestas a rolagem nativa (feita pela placa de vídeo) é mais fluida que a rolagem por JS
+  const nav = navigator as Navigator & { deviceMemory?: number };
+  if ((nav.hardwareConcurrency || 8) <= 4 || (nav.deviceMemory || 8) <= 4) return () => {};
+  if (window.matchMedia('(pointer: coarse)').matches) return () => {};
 
-  lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+  lenis = new Lenis({ lerp: 0.14, smoothWheel: true });
   let id = 0;
   const raf = (time: number) => {
     lenis?.raf(time);

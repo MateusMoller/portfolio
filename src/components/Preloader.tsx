@@ -9,10 +9,10 @@ export function Preloader({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     const controls = animate(0, 100, {
-      duration: 2.2,
+      duration: 1.2,
       ease: [0.65, 0, 0.35, 1],
       onUpdate: (v) => setCount(Math.round(v)),
-      onComplete: () => setTimeout(onDone, 250),
+      onComplete: () => setTimeout(onDone, 80),
     });
     return () => controls.stop();
   }, [onDone]);
@@ -24,7 +24,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
       className="preloader"
       initial={{ clipPath: 'inset(0 0 0% 0)' }}
       exit={{ clipPath: 'inset(0 0 100% 0)' }}
-      transition={{ duration: 1.1, ease: easeInOut }}
+      transition={{ duration: 0.8, ease: easeInOut }}
     >
       <div className="pre-top mono">
         <span>MÖ — Portfólio</span>

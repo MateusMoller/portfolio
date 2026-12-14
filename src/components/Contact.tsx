@@ -1,5 +1,5 @@
-import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useState } from 'react';
 import { profile } from '../data';
 import { useLocalTime } from '../lib/hooks';
 import { scrollToTarget } from '../lib/scroll';
@@ -7,12 +7,8 @@ import { WhatsAppIcon } from './WhatsApp';
 import { Arrow, Magnetic, Roll, SectionLabel, SplitReveal } from './ui';
 
 export function Contact() {
-  const ref = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
   const time = useLocalTime();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
-  const radius = useTransform(scrollYProgress, [0, 0.6], ['48px', '0px']);
-  const scale = useTransform(scrollYProgress, [0, 0.6], [0.94, 1]);
 
   const copy = async () => {
     try {
@@ -25,12 +21,7 @@ export function Contact() {
   };
 
   return (
-    <motion.section
-      ref={ref}
-      className="contact"
-      id="contato"
-      style={{ borderTopLeftRadius: radius, borderTopRightRadius: radius, scale }}
-    >
+    <section className="contact" id="contato">
       <div className="wrap">
         <SectionLabel num="05" title="Contato" sheet="Folha 05/05" />
 
@@ -108,6 +99,6 @@ export function Contact() {
           </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

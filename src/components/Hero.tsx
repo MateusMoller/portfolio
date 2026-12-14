@@ -1,7 +1,7 @@
 import {
   AnimatePresence,
   motion,
-  useMotionTemplate,
+  useInView,
   useMotionValue,
   useScroll,
   useTransform,
@@ -38,9 +38,9 @@ function Rotator({ play }: { play: boolean }) {
   );
 }
 
-function ProcessFlow({ play }: { play: boolean }) {
+function ProcessFlow({ play, loop }: { play: boolean; loop: boolean }) {
   return (
-    <div className={`flow ${play ? 'is-playing' : ''}`} aria-hidden="true">
+    <div className={`flow ${play && loop ? 'is-playing' : ''}`} aria-hidden="true">
       <motion.span
         className="flow-line"
         initial={{ scaleX: 0 }}
@@ -76,11 +76,20 @@ export function Hero({ ready }: { ready: boolean }) {
 
   const mx = useMotionValue(-999);
   const my = useMotionValue(-999);
-  const spotlight = useMotionTemplate`radial-gradient(260px circle at ${mx}px ${my}px, #000 0%, transparent 75%)`;
+  const nx = useTransform(mx, (v) => -v);
+  const ny = useTransform(my, (v) => -v);
+  const spotGrid = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref);
 
   const onMove = (e: MouseEvent) => {
     const r = ref.current?.getBoundingClientRect();
     if (!r) return;
+    const g = spotGrid.current;
+    if (g && g.dataset.w !== String(r.width)) {
+      g.dataset.w = String(r.width);
+      g.style.width = `${r.width}px`;
+      g.style.height = `${r.height}px`;
+    }
     mx.set(e.clientX - r.left);
     my.set(e.clientY - r.top);
   };
@@ -88,11 +97,10 @@ export function Hero({ ready }: { ready: boolean }) {
   return (
     <section ref={ref} className="hero" id="inicio" onMouseMove={onMove}>
       <div className="hero-grid" aria-hidden="true" />
-      <motion.div
-        className="hero-grid hero-grid--hot"
-        aria-hidden="true"
-        style={{ WebkitMaskImage: spotlight, maskImage: spotlight }}
-      />
+      {/* Luz que segue o mouse: só move camadas (transform), sem redesenhar a capa */}
+      <motion.div className="hero-spot" aria-hidden="true" style={{ x: mx, y: my }}>
+        <motion.div ref={spotGrid} className="hero-grid hero-grid--hot hero-spot-grid" style={{ x: nx, y: ny }} />
+      </motion.div>
 
       <motion.div className="hero-inner wrap" style={{ opacity: fade }}>
         <motion.div
@@ -172,7 +180,7 @@ export function Hero({ ready }: { ready: boolean }) {
           </motion.div>
         </div>
 
-        <ProcessFlow play={ready} />
+        <ProcessFlow play={ready} loop={inView} />
       </motion.div>
     </section>
   );

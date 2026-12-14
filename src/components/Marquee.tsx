@@ -1,6 +1,7 @@
 import {
   motion,
   useAnimationFrame,
+  useInView,
   useMotionValue,
   useScroll,
   useSpring,
@@ -15,7 +16,7 @@ const wrap = (min: number, max: number, v: number) => {
   return ((((v - min) % range) + range) % range) + min;
 };
 
-function Row({ items, speed, outline }: { items: string[]; speed: number; outline?: boolean }) {
+function Row({ items, speed, outline, active }: { items: string[]; speed: number; outline?: boolean; active: boolean }) {
   const baseX = useMotionValue(0);
   const { scrollY } = useScroll();
   const velocity = useVelocity(scrollY);
@@ -25,6 +26,7 @@ function Row({ items, speed, outline }: { items: string[]; speed: number; outlin
   const dir = useRef(1);
 
   useAnimationFrame((_, delta) => {
+    if (!active) return;
     const f = factor.get();
     if (f < 0) dir.current = -1;
     else if (f > 0) dir.current = 1;
@@ -54,10 +56,12 @@ function Row({ items, speed, outline }: { items: string[]; speed: number; outlin
 
 export function Marquee() {
   const half = Math.ceil(tools.length / 2);
+  const ref = useRef<HTMLElement>(null);
+  const active = useInView(ref, { margin: '120px 0px' });
   return (
-    <section className="marquee" aria-label="Ferramentas que eu uso">
-      <Row items={tools.slice(0, half)} speed={-2.2} />
-      <Row items={tools.slice(half)} speed={2.2} outline />
+    <section ref={ref} className="marquee" aria-label="Ferramentas que eu uso">
+      <Row items={tools.slice(0, half)} speed={-2.2} active={active} />
+      <Row items={tools.slice(half)} speed={2.2} outline active={active} />
     </section>
   );
 }
