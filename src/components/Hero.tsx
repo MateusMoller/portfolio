@@ -141,7 +141,6 @@ export function Hero({ ready }: { ready: boolean }) {
               <a
                 href="#projetos"
                 className="circle-btn"
-                data-cursor="Ir"
                 onClick={(e) => {
                   e.preventDefault();
                   scrollToTarget('#projetos');
