@@ -44,7 +44,7 @@ function Row({ items, speed, outline, active }: { items: string[]; speed: number
             {doubled.map((t, i) => (
               <span className="marquee-item" key={`${half}-${i}`}>
                 {t}
-                <span className="marquee-star">✳</span>
+                <span className="marquee-star" aria-hidden="true">·</span>
               </span>
             ))}
           </div>
@@ -55,13 +55,11 @@ function Row({ items, speed, outline, active }: { items: string[]; speed: number
 }
 
 export function Marquee() {
-  const half = Math.ceil(tools.length / 2);
   const ref = useRef<HTMLElement>(null);
   const active = useInView(ref, { margin: '120px 0px' });
   return (
     <section ref={ref} className="marquee" aria-label="Ferramentas que eu uso">
-      <Row items={tools.slice(0, half)} speed={-2.2} active={active} />
-      <Row items={tools.slice(half)} speed={2.2} outline active={active} />
+      <Row items={tools} speed={-1.6} active={active} />
     </section>
   );
 }

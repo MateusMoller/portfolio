@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { useEffect, useState, type MouseEvent, useRef } from 'react';
 import { navLinks, profile } from '../data';
 import { useLocalTime, type Theme } from '../lib/hooks';
@@ -7,8 +7,7 @@ import { Avatar } from './Avatar';
 import { Magnetic, Roll, easeInOut, easeOut } from './ui';
 
 export function Nav({ theme, onToggleTheme, ready }: { theme: Theme; onToggleTheme: () => void; ready: boolean }) {
-  const { scrollY, scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+  const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -54,11 +53,6 @@ export function Nav({ theme, onToggleTheme, ready }: { theme: Theme; onToggleThe
           </span>
         </a>
 
-        <div className="nav-meta mono">
-          <span className="live-dot" />
-          {profile.location} · {time}
-        </div>
-
         <nav className="nav-links" aria-label="Principal">
           {navLinks.map((l) => (
             <a key={l.id} href={`#${l.id}`} onClick={go(l.id)}>
@@ -91,7 +85,6 @@ export function Nav({ theme, onToggleTheme, ready }: { theme: Theme; onToggleThe
           <span />
         </button>
 
-        <motion.span className="nav-progress" style={{ scaleX: progress }} />
       </motion.header>
 
       <AnimatePresence>

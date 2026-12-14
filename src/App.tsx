@@ -37,10 +37,6 @@ export default function App() {
     <MotionConfig reducedMotion="never">
       <AnimatePresence>{loading && <Preloader key="pre" onDone={done} />}</AnimatePresence>
       <Cursor />
-      <div className="grain" aria-hidden="true" />
-      <div className="guides" aria-hidden="true">
-        <i /><i /><i /><i /><i />
-      </div>
 
       <Nav theme={theme} onToggleTheme={toggleTheme} ready={!loading} />
       <main>

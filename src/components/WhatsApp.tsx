@@ -1,4 +1,5 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
+import { useState } from 'react';
 import { profile } from '../data';
 import { easeOut } from './ui';
 
@@ -10,11 +11,19 @@ export function WhatsAppIcon({ size = 22 }: { size?: number }) {
   );
 }
 
-/* Botão flutuante: abre a conversa no WhatsApp com uma mensagem pronta */
+/* Botão flutuante: aparece depois da capa e some na seção de contato (que já tem o botão grande) */
 export function WhatsAppFloat({ show }: { show: boolean }) {
+  const { scrollY } = useScroll();
+  const [zone, setZone] = useState(false);
+  useMotionValueEvent(scrollY, 'change', (v) => {
+    const contact = document.getElementById('contato');
+    const beforeContact = !contact || v + window.innerHeight * 0.6 < contact.offsetTop;
+    const next = v > window.innerHeight * 0.7 && beforeContact;
+    setZone((z) => (z === next ? z : next));
+  });
   return (
     <AnimatePresence>
-      {show && (
+      {show && zone && (
         <motion.a
           className="wa-float"
           href={profile.whatsapp}
@@ -25,7 +34,7 @@ export function WhatsAppFloat({ show }: { show: boolean }) {
           initial={{ scale: 0, rotate: -45, opacity: 0 }}
           animate={{ scale: 1, rotate: 0, opacity: 1 }}
           exit={{ scale: 0, opacity: 0 }}
-          transition={{ duration: 0.7, ease: easeOut, delay: 1.4 }}
+          transition={{ duration: 0.5, ease: easeOut }}
         >
           <span className="wa-pulse" aria-hidden="true" />
           <span className="wa-icon">
