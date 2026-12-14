@@ -4,7 +4,6 @@ export const profile = {
   name: 'Mateus Möller',
   email: 'mateushmoller@gmail.com',
   github: 'https://github.com/MateusMoller',
-  cv: `${base}curriculo-mateus-moller.pdf`,
   photo: `${base}avatar.jpg`,
   phone: '(51) 99861-2360',
 };
@@ -46,6 +45,7 @@ const withBase = (list: ProjectText[]): Project[] => list.map((p, i) => ({ ...pr
 const pt = {
   docTitle: 'Mateus Möller · Processos & Software',
   location: 'Taquara, RS',
+  cvFile: `${base}curriculo-mateus-moller.pdf`,
   whatsapp: waLink('Olá, Mateus! Vi seu portfólio e gostaria de conversar.'),
 
   navLinks: [
@@ -236,6 +236,7 @@ export type Content = typeof pt;
 const en: Content = {
   docTitle: 'Mateus Möller · Processes & Software',
   location: 'Taquara, Brazil',
+  cvFile: `${base}cv-mateus-moller-en.pdf`,
   whatsapp: waLink('Hi Mateus! I saw your portfolio and would like to talk.'),
 
   navLinks: [

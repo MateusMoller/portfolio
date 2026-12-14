@@ -1,6 +1,5 @@
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { useRef } from 'react';
-import { profile } from '../data';
 import { useLang } from '../lib/i18n';
 import { Arrow, Magnetic, SectionLabel, SplitReveal, easeOut } from './ui';
 
@@ -64,7 +63,7 @@ export function Experience() {
             </em>
           </h2>
           <Magnetic strength={0.3}>
-            <a href={profile.cv} target="_blank" rel="noopener" className="pill-btn">
+            <a href={t.cvFile} target="_blank" rel="noopener" className="pill-btn">
               <span className="pill-fill" />
               <span className="pill-text">
                 {x.cv} <Arrow dir="down" />

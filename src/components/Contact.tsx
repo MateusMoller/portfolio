@@ -82,7 +82,7 @@ export function Contact() {
               <a href={profile.github} target="_blank" rel="noopener">
                 <Roll>GitHub</Roll> <Arrow />
               </a>
-              <a href={profile.cv} target="_blank" rel="noopener">
+              <a href={t.cvFile} target="_blank" rel="noopener">
                 <Roll>{c.cv}</Roll> <Arrow />
               </a>
               <a
