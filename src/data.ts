@@ -18,7 +18,7 @@ export const navLinks = [
   { id: 'trajetoria', label: 'Trajetória' },
 ];
 
-export const rotatingWords = ['processos', 'rotinas', 'planilhas', 'dados'];
+export const rotatingWords = ['rotinas', 'planilhas', 'gargalos', 'dados'];
 
 export const flowSteps = ['Entrada', 'Mapear', 'Padronizar', 'Automatizar', 'Medir'];
 
@@ -28,35 +28,35 @@ export const tools = [
 ];
 
 export const manifesto =
-  'Sou analista de processos e estudante de Engenharia de Produção. Gosto de entender como o trabalho *realmente* acontece: onde trava, onde se repete, onde dá para *medir*. Depois redesenho com método, indicadores e, quando a planilha não basta, *software*.';
+  'Ajudo empresas a trabalhar com menos atrito. Entendo como a operação *realmente* funciona, padronizo o que dá certo, defino o que *medir* e, quando a planilha não dá mais conta, construo o *software* que resolve.';
 
 export const facts = [
-  { k: 'Atual', v: 'Analista de Processos · Grow Contabilidade' },
-  { k: 'Formação', v: 'Engenharia de Produção · FURG' },
-  { k: 'Base técnica', v: 'Técnico em Mecânica · CIMOL' },
-  { k: 'Idiomas', v: 'Português · Inglês avançado' },
+  { k: 'Processos', v: 'Mapeamento, padronização e indicadores' },
+  { k: 'Software', v: 'Sistemas web e ferramentas internas' },
+  { k: 'Automação', v: 'Rotinas, integrações e IA aplicada' },
+  { k: 'Dados', v: 'Painéis e análises em Power BI e Excel' },
 ];
 
 export const services = [
   {
-    title: 'Processos',
-    text: 'Mapeamento de rotinas, padronização de métodos e fluxos de trabalho, com indicadores de eficiência, qualidade, segurança e custo.',
-    tags: ['Mapeamento', 'Padronização', 'Indicadores', 'Fluxos'],
+    title: 'Gestão de processos',
+    text: 'Mapeio rotinas, desenho fluxogramas e procedimentos e padronizo métodos de trabalho, com indicadores claros de eficiência, qualidade e custo.',
+    tags: ['Mapeamento', 'Fluxogramas', 'Padronização', 'Indicadores'],
   },
   {
-    title: 'Automação & Software',
-    text: 'Sistemas web e ferramentas internas que tiram o retrabalho da rotina e integram áreas, do chão de fábrica ao escritório.',
-    tags: ['React', 'TypeScript', 'Supabase', 'Python'],
+    title: 'Software sob medida',
+    text: 'Crio sistemas web e ferramentas internas pensados para a rotina de cada operação: cadastros, controles, painéis e fluxos de aprovação.',
+    tags: ['React', 'TypeScript', 'Supabase', 'PostgreSQL'],
   },
   {
-    title: 'Dados & PCP',
-    text: 'Programação e controle da produção no ERP, controle de estoque e análise de dados de produção para decidir com números.',
-    tags: ['ERP SIGER', 'Power BI', 'Excel', 'Estoque'],
+    title: 'Dados & indicadores',
+    text: 'Transformo os dados da operação em painéis e indicadores que mostram onde agir: produção, estoque, financeiro e desempenho.',
+    tags: ['Power BI', 'Excel', 'SQL', 'KPIs'],
   },
   {
-    title: 'Engenharia',
-    text: 'Base em mecânica industrial: manutenção de máquinas, desenho mecânico e a interface entre engenharia, qualidade e operações.',
-    tags: ['Mecânica', 'Manutenção', 'Inventor', 'Qualidade'],
+    title: 'Automação & integrações',
+    text: 'Automatizo tarefas repetitivas e conecto sistemas, planilhas e canais como o WhatsApp, para a informação circular sem retrabalho.',
+    tags: ['Python', 'APIs', 'IA', 'WhatsApp'],
   },
 ];
 

@@ -92,9 +92,9 @@ export function About() {
               viewport={{ once: true, margin: '-10%' }}
               transition={{ duration: 0.9, ease: easeOut }}
             >
-              Passei pelo chão de fábrica na Reginato Metais, primeiro no PCP e depois liderando a
-              análise de processos produtivos. Hoje, na Grow Contabilidade, levo a mesma lógica para
-              as rotinas de um escritório contábil.
+              Meu trabalho une duas frentes: engenharia de processos, para enxergar e organizar a
+              operação, e desenvolvimento de software, para automatizar o que é repetitivo e integrar
+              as áreas.
             </motion.p>
             <motion.p
               className="about-sub"
@@ -103,8 +103,8 @@ export function About() {
               viewport={{ once: true, margin: '-10%' }}
               transition={{ duration: 0.9, ease: easeOut, delay: 0.1 }}
             >
-              Proativo, comunicativo e rápido para aprender. Comecei desenhando peças no Inventor e
-              consertando máquinas; hoje escrevo os sistemas que organizam o trabalho.
+              Atuo do diagnóstico à entrega, na indústria e em escritórios: entendo o problema, desenho
+              a solução e acompanho até ela funcionar no dia a dia de quem usa.
             </motion.p>
 
             <dl className="facts">

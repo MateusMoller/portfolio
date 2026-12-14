@@ -145,8 +145,8 @@ export function Work() {
               </em>
             </h2>
             <p>
-              Sistemas web, automações e ferramentas industriais, construídos para resolver problemas
-              reais de operação.
+              Processos, sistemas e automações construídos para resolver problemas reais de operação,
+              da fábrica ao escritório.
             </p>
             {horizontal && (
               <span className="mono work-hint">

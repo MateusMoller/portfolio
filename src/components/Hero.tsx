@@ -89,7 +89,7 @@ export function Hero({ ready }: { ready: boolean }) {
           <span className="status">
             <span className="live-dot" /> Disponível para novos desafios
           </span>
-          <span>Analista de Processos — Eng. de Produção</span>
+          <span>Processos · Automação · Software</span>
         </motion.div>
 
         <motion.h1 className="hero-title" style={{ y: yTitle }} aria-label="Mateus Möller">
@@ -113,7 +113,7 @@ export function Hero({ ready }: { ready: boolean }) {
               animate={{ opacity: ready ? 1 : 0, x: ready ? 0 : -20 }}
               transition={{ duration: 1, ease: easeOut, delay: 0.9 }}
             >
-              <em className="serif">da fábrica</em>
+              <em className="serif">do processo</em>
               <span className="mono">→</span>
               <em className="serif">ao código</em>
             </motion.span>
@@ -128,7 +128,7 @@ export function Hero({ ready }: { ready: boolean }) {
             animate={{ opacity: ready ? 1 : 0, y: ready ? 0 : 20 }}
             transition={{ duration: 1, ease: easeOut, delay: 0.8 }}
           >
-            Eu transformo <Rotator play={ready} /> em fluxos simples, medidos e automatizados, com
+            Transformo <Rotator play={ready} /> em processos claros, medidos e automatizados, com
             método de engenharia e software sob medida.
           </motion.p>
 
