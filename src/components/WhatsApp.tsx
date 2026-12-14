@@ -30,7 +30,6 @@ export function WhatsAppFloat({ show }: { show: boolean }) {
           target="_blank"
           rel="noopener"
           aria-label={`Conversar no WhatsApp: ${profile.phone}`}
-          data-cursor="Conversar"
           initial={{ scale: 0, rotate: -45, opacity: 0 }}
           animate={{ scale: 1, rotate: 0, opacity: 1 }}
           exit={{ scale: 0, opacity: 0 }}

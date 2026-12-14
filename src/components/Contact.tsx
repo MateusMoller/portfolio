@@ -36,7 +36,7 @@ export function Contact() {
 
         <div className="contact-row">
           <Magnetic strength={0.45}>
-            <a href={`mailto:${profile.email}`} className="contact-circle" data-cursor="Escrever">
+            <a href={`mailto:${profile.email}`} className="contact-circle">
               <span className="cc-fill" />
               <span className="cc-text">
                 Enviar
@@ -47,7 +47,7 @@ export function Contact() {
           </Magnetic>
 
           <div className="contact-info">
-            <button className="contact-mail" onClick={copy} data-cursor="Copiar">
+            <button className="contact-mail" onClick={copy}>
               <span className="mail-text">{profile.email}</span>
               <span className="mail-copy mono">
                 <AnimatePresence mode="wait" initial={false}>
@@ -64,7 +64,7 @@ export function Contact() {
               </span>
             </button>
 
-            <a className="contact-wa" href={profile.whatsapp} target="_blank" rel="noopener" data-cursor="Conversar">
+            <a className="contact-wa" href={profile.whatsapp} target="_blank" rel="noopener">
               <span className="contact-wa-icon">
                 <WhatsAppIcon size={24} />
               </span>

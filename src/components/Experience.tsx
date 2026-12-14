@@ -61,7 +61,7 @@ export function Experience() {
             </em>
           </h2>
           <Magnetic strength={0.3}>
-            <a href={profile.cv} target="_blank" rel="noopener" className="pill-btn" data-cursor="PDF">
+            <a href={profile.cv} target="_blank" rel="noopener" className="pill-btn">
               <span className="pill-fill" />
               <span className="pill-text">
                 Baixar currículo <Arrow dir="down" />

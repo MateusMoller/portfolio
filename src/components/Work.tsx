@@ -46,7 +46,6 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
       target={p.url ? '_blank' : undefined}
       rel={p.url ? 'noopener' : undefined}
       className={`project ${p.url ? '' : 'is-private'}`}
-      data-cursor={p.url ? 'Ver código' : 'Privado'}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       style={{ rotateX: srx, rotateY: sry, transformPerspective: 1200 }}
@@ -164,7 +163,7 @@ export function Work() {
             href={profile.github}
             target="_blank"
             rel="noopener"
-            data-cursor="GitHub"
+           
           >
             <span className="mono">Mais no</span>
             <strong>GitHub</strong>
